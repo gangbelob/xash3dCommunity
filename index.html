@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XASH3D COMMUNITY | Android Mods Hub by MrArab</title>
+    
+    <link rel="icon" type="image/x-icon" href="ade881089c46d1ce94309e553dcca374.ico">
+    <link class="js-site-favicon" rel="icon" type="image/x-icon" href="ade881089c46d1ce94309e553dcca374.ico">
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --hl-orange: #f57c00;
+            --hl-dark-orange: #b75300;
+            --bg-dark: #000814; 
+            --bg-card: #001226; 
+            --border-blue: #002d5c; 
+            --text-light: #e0f2fe; 
+            --text-muted: #7dd3fc; 
+            --discord-blue: #5865F2;
+            --online-green: #23a55a;
+            --offline-gray: #80848e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: linear-gradient(rgba(0, 8, 20, 0.97), rgba(0, 8, 20, 0.97)),
+                              linear-gradient(rgba(125, 211, 252, 0.02) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(125, 211, 252, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 25px 25px, 25px 25px;
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-top: 60px; 
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Discord Top Banner */
+        .discord-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--discord-blue);
+            color: white;
+            text-align: center;
+            padding: 10px 20px;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .discord-btn {
+            background-color: white;
+            color: var(--discord-blue);
+            padding: 5px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.2s ease;
+        }
+
+        .discord-btn:hover {
+            background-color: #e2e4f6;
+        }
+
+        /* Dismissible Welcome Message & Visitor Tracker Row */
+        .welcome-counter-bar {
+            background-color: #000f22;
+            border-bottom: 2px dashed var(--hl-orange);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            color: var(--hl-orange);
+            transition: all 0.4s ease;
+            max-height: 200px;
+            opacity: 1;
+            overflow: hidden;
+        }
+
+        .welcome-counter-bar.hidden-welcome {
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            opacity: 0;
+            border-bottom-width: 0;
+            margin-bottom: 0;
+        }
+
+        .welcome-clickable-zone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .welcome-msg {
+            color: #ffffff;
+            text-transform: uppercase;
+            animation: pulseText 2s infinite alternate;
+        }
+
+        .dismiss-hint {
+            font-size: 8px;
+            color: var(--text-muted);
+            background-color: #001b38;
+            padding: 4px 6px;
+            border-radius: 3px;
+            border: 1px solid var(--border-blue);
+        }
+
+        .visitor-counter {
+            background-color: #000000;
+            padding: 6px 12px;
+            border: 2px solid var(--hl-orange);
+            border-radius: 4px;
+        }
+
+        .visitor-count {
+            color: #00ff00;
+        }
+
+        @keyframes pulseText {
+            0% { text-shadow: 0 0 2px rgba(255,255,255,0.5); }
+            100% { text-shadow: 0 0 8px var(--hl-orange); }
+        }
+
+        /* Navigation Header */
+        nav {
+            background-color: #000510;
+            border-bottom: 3px solid var(--hl-orange);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--hl-orange);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--hl-orange);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Global Pixel Headers */
+        .pixel-heading-main {
+            font-family: 'Press Start 2P', monospace;
+            color: var(--hl-orange);
+            font-size: 24px;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px #000;
+            border-bottom: 2px solid var(--border-blue);
+            padding-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* Decorative Layout Cut Lines */
+        .decor-line {
+            height: 4px;
+            background: repeating-linear-gradient(90deg, var(--hl-orange), var(--hl-orange) 10px, transparent 10px, transparent 20px);
+            margin: 40px 0;
+            border: none;
+        }
+
+        /* Discord Live Status Widget Box */
+        .discord-status-box {
+            background-color: #000e1f;
+            border: 2px solid var(--border-blue);
+            border-top: 4px solid var(--discord-blue);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 35px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            color: #ffffff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .discord-status-title {
+            color: var(--text-light);
+            font-size: 11px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .server-icon-inline {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 2px rgba(245, 124, 0, 0.4)); }
+            50% { filter: drop-shadow(0 0 8px rgba(245, 124, 0, 0.8)); }
+            100% { filter: drop-shadow(0 0 2px rgba(245, 124, 0, 0.4)); }
+        }
+
+        .discord-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .status-item {
+            background-color: #00050d;
+            padding: 14px;
+            border-radius: 4px;
+            border: 1px solid var(--border-blue);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .status-label {
+            color: var(--text-muted);
+            font-size: 8px;
+        }
+
+        .status-val {
+            font-size: 14px;
+        }
+
+        .status-val.members { color: #ffffff; }
+        .status-val.online { color: var(--online-green); }
+        .status-val.offline { color: var(--offline-gray); }
+
+        /* Grid Layout */
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-blue);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--hl-orange);
+            box-shadow: 0 5px 25px rgba(245, 124, 0, 0.25);
+        }
+
+        /* Card Image Styling */
+        .card-banner-img {
+            width: 100%;
+            height: auto;
+            max-height: 150px;
+            object-fit: cover;
+            border-bottom: 2px solid var(--border-blue);
+            background-color: #000;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 13px;
+            color: white;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .card-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .card-tag-wrapper {
+            margin-top: auto;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background-color: #00050d;
+            color: var(--hl-orange);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: monospace;
+            font-weight: bold;
+            border: 1px solid var(--border-blue);
+        }
+
+        /* Load More Button Styling */
+        .load-more-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .load-more-btn {
+            background-color: transparent;
+            color: var(--hl-orange);
+            border: 2px solid var(--hl-orange);
+            font-family: 'Press Start 2P', monospace;
+            padding: 12px 30px;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            background-color: var(--hl-orange);
+            color: #000;
+            box-shadow: 0 0 15px rgba(245, 124, 0, 0.5);
+        }
+
+        /* Installation Guide Box */
+        .guide-box {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-blue);
+            border-left: 6px solid var(--hl-orange);
+            padding: 30px;
+            border-radius: 6px;
+            margin-top: 40px;
+        }
+
+        .guide-box h3 {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .guide-steps {
+            list-style-type: none;
+        }
+
+        .guide-steps li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .guide-steps li::before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: var(--hl-orange);
+            font-size: 0.9rem;
+        }
+
+        .code-inline {
+            background-color: #00050d;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: var(--hl-orange);
+            border: 1px solid var(--border-blue);
+        }
+
+        /* Survival Tips Array Display */
+        .tips-container {
+            background-color: #000e1f;
+            border: 2px solid var(--border-blue);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: inset 0 0 20px rgba(0, 45, 92, 0.6);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tip-card {
+            background-color: #00050d;
+            border: 1px solid var(--border-blue);
+            border-radius: 6px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .tip-badge {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 8px;
+            color: #000;
+            background-color: var(--hl-orange);
+            padding: 3px 6px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .tip-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .tip-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Interactive Cat Setup */
+        .cat-container {
+            position: fixed;
+            bottom: 10px;
+            left: -100px;
+            width: 80px;
+            height: 80px;
+            z-index: 999;
+            cursor: pointer;
+            animation: walkAcross 25s linear infinite;
+        }
+
+        .cat-container.paused {
+            animation-play-state: paused;
+        }
+
+        .cat-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: flipDirection 25s linear infinite;
+        }
+
+        .cat-container.paused .cat-gif {
+            animation-play-state: paused;
+        }
+
+        /* Pixel Speech Bubble */
+        .speech-bubble {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: white;
+            color: black;
+            padding: 8px 12px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            white-space: nowrap;
+            border: 3px solid black;
+            border-radius: 4px;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .speech-bubble.show {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        @keyframes walkAcross {
+            0% { left: -100px; }
+            45% { left: 105vw; }
+            50% { left: 105vw; }
+            95% { left: -100px; }
+            100% { left: -100px; }
+        }
+
+        @keyframes flipDirection {
+            0% { transform: scaleX(1); }
+            45% { transform: scaleX(1); }
+            50% { transform: scaleX(-1); }
+            95% { transform: scaleX(-1); }
+            100% { transform: scaleX(1); }
+        }
+
+        /* Creator Profile Showcase Box */
+        .creator-showcase {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto 20px auto;
+            padding: 20px;
+            max-width: 400px;
+            background-color: #000510;
+            border: 2px dashed var(--hl-orange);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .showcase-title {
+            font-family: 'Press Start 2P', monospace;
+            color: var(--hl-orange);
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .pfp-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 250px;
+            cursor: pointer;
+        }
+
+        .showcase-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 2px solid var(--border-blue);
+            box-shadow: 0 0 15px rgba(0, 45, 92, 0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .pfp-wrapper:hover .showcase-image {
+            transform: scale(1.03);
+            border-color: var(--hl-orange);
+        }
+
+        .pfp-bubble {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: var(--hl-orange);
+            color: #000;
+            padding: 8px 12px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 10px;
+            white-space: nowrap;
+            border: 3px solid #fff;
+            border-radius: 6px;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .pfp-bubble.show {
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #00030a;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 2px solid var(--border-blue);
+        }
+
+        footer strong {
+            color: var(--hl-orange);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="discord-banner">
+        <span>Join the community on my official Discord server!</span>
+        <a href="https://discord.gg/yYtuhWJz" target="_blank" class="discord-btn">Join Server</a>
+    </div>
+
+    <div class="welcome-counter-bar" id="welcome-bar">
+        <div class="welcome-clickable-zone" onclick="dismissWelcomeBar()">
+            <div class="welcome-msg">Welcome to the hub! Glad you're here.</div>
+            <div class="dismiss-hint">CLICK TO DISMISS</div>
+        </div>
+        <div class="visitor-counter">VISITORS: <span class="visitor-count" id="visitor-field">000412</span></div>
+    </div>
+
+    <nav>
+        <a href="#" class="nav-logo">
+            <img src="ade881089c46d1ce94309e553dcca374.ico" alt="Crystal Lambda Server Icon">
+            XASH3D HUB
+        </a>
+        <div class="nav-links">
+            <a href="#" class="active">Mods Hub</a>
+            <a href="https://discord.gg/yYtuhWJz" target="_blank">Discord</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="discord-status-box">
+            <div class="discord-status-title">
+                <img src="ade881089c46d1ce94309e553dcca374.ico" class="server-icon-inline" alt="Mini Crystal Icon">
+                📡 Server Active Matrix Link
+            </div>
+            <div class="discord-status-grid">
+                <div class="status-item">
+                    <span class="status-label">TOTAL MEMBERS</span>
+                    <span class="status-val members" id="discord-total">--</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">ONLINE PROFILES</span>
+                    <span class="status-val online" id="discord-online">--</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">OFFLINE PROFILES</span>
+                    <span class="status-val offline" id="discord-offline">--</span>
+                </div>
+            </div>
+        </div>
+
+        <section id="mods-section">
+            <h1 class="pixel-heading-main">Android Playable Mods</h1>
+            <div class="section-subtitle">Created By: MrArab</div>
+            
+            <p style="margin-bottom: 25px; color: var(--text-light);">
+                Xash3D FWGS is an awesome engine that allows you to play classic GoldSrc Half-Life mods natively on your Android device. Below are some recommended compatible choices:
+            </p>
+            
+            <div class="mod-grid">
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Blue Shift</h3>
+                        <p class="card-text">Step into the security guard boots of Barney Calhoun as you fight to secure escape routes for Black Mesa scientists.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: bshift</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">Opposing Force</h3>
+                        <p class="card-text">Play as Corporate Soldier Adrian Shephard sent to handle weapon systems and neutralize dangerous alien threat assets.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: gearbox</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="card-banner-img" 
+                         src="8492226536086d8996649a8fbbd75e0f.jpg" 
+                         onerror="this.onerror=null; this.src='https://images.squarespace-cdn.com/content/v1/660c6d5b0be20126a1caeb38/cbf260a4-3705-4c07-ba7a-9730f7be52ba/8492226536086d8996649a8fbbd75e0f.jpg';" 
+                         alt="Afraid of Monsters Custom Banner">
+                    <div class="card-content">
+                        <h3 class="card-title">Afraid of Monsters DC</h3>
+                        <p class="card-text">A classic creepy conversion based inside a surreal, nightmarish hospital layout. Extreme intense atmosphere options.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: aomdc</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3 class="card-title">USS Darkstar</h3>
+                        <p class="card-text">Command survival operations tracking containment hazards inside a massive research ship lightyears away.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: darkstar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hidden">
+                    <div class="card-content">
+                        <h3 class="card-title">Cry of Fear Mobile</h3>
+                        <p class="card-text">A brutal psychological horror campaign conversion. Complete custom weapons, tracking inventory layouts, and dark atmospheric cities.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: cof</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hidden">
+                    <div class="card-content">
+                        <h3 class="card-title">Counter-Strike 1.6</h3>
+                        <p class="card-text">The legendary classic tactical multi-player framework port running smoothly alongside standard touch configurations.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: cstrike</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hidden">
+                    <div class="card-content">
+                        <h3 class="card-title">They Hunger</h3>
+                        <p class="card-text">A massive retro zombie singleplayer campaign. Fight through post-apocalyptic towns, secret laboratories, and swamps.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: hunger</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card hidden">
+                    <div class="card-content">
+                        <h3 class="card-title">Paranoia</h3>
+                        <p class="card-text">Play as a Russian alpha tactical operative handling classified anomalies inside an industrial underground base.</p>
+                        <div class="card-tag-wrapper">
+                            <span class="card-tag">dir: paranoia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-container">
+                <button class="load-more-btn" id="load-more-btn" onclick="loadMoreMods()">Load More</button>
+            </div>
+
+            <hr class="decor-line">
+
+            <div class="tips-container">
+                <h2 class="pixel-heading-main" style="font-size: 16px; border-bottom: none;">Hazard Survival Guide</h2>
+                <p style="color: var(--text-light); font-size: 0.95rem;">Crucial tactical data array for recruits exploring GoldSrc mods for the first time:</p>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span class="tip-badge">TACTIC 01</span>
+                        <div class="tip-title">Master the Crowbar Fast-Chop</div>
+                        <div class="tip-desc">Don't waste ammo on breakable crates or single headcrabs. Hold down attack with the crowbar to quickly cleave targets without losing resources.</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-badge">TACTIC 02</span>
+                        <div class="tip-title">The Long-Jump Escape</div>
+                        <div class="tip-desc">If you have the Long Jump Module module equipped, double-tap crouch right before jumping to bound forward across massive gaps to evade alien charges.</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-badge">TACTIC 03</span>
+                        <div class="tip-title">Save-Scum Frequently</div>
+                        <div class="tip-desc">GoldSrc engine mods are notoriously hard and trap-heavy. Create custom quicksaves right before turning dark corridors or interacting with hazardous machinery.</div>
+                    </div>
+                    <div class="tip-card">
+                        <span class="tip-badge">TACTIC 04</span>
+                        <div class="tip-title">Manage Your HEV Power</div>
+                        <div class="tip-desc">Health stations and HEV battery charging units can run dry! Do not consume them if you are only missing 2-3 points of armor protection.</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="decor-line">
+
+            <div class="guide-box">
+                <h3>How to Install & Play Xash3D Mods</h3>
+                <ul class="guide-steps">
+                    <li><strong>Step 1: Download Mod Files</strong> — Download mod zip files from reliable databases like ModDB.</li>
+                    <li><strong>Step 2: Initialize Engine</strong> — Install the core application engine <strong>Xash3D FWGS</strong> app package onto your phone.</li>
+                    <li><strong>Step 3: Structure Data Directory</strong> — Using your mobile file manager, create an asset folder labeled <span class="code-inline">xash</span> in internal storage. Paste your raw game data folder (<span class="code-inline">valve</span>) inside.</li>
+                    <li><strong>Step 4: Extract Mod Assets</strong> — Unzip your mod file and drop the customized mod directory (Example: <span class="code-inline">aomdc</span>) directly next to your base valve file structure inside <span class="code-inline">xash/</span>.</li>
+                    <li><strong>Step 5: Define Launch Arguments</strong> — Boot Xash3D, point it to your data directory, input the specific mod directory name in the custom parameters prompt, and start the engine!</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="creator-showcase">
+        <div class="showcase-title">Official Site Banner</div>
+        <div class="pfp-wrapper" onclick="playPfpInteraction()">
+            <div class="pfp-bubble" id="pfp-text-bubble">HAVE GOOD DAY</div>
+            <img class="showcase-image" src="88031367717140607.jpg" onerror="this.src='https://placehold.co/400x400/0b0b0b/f57c00?text=Official+Banner'" alt="Official Site Banner by MrArab">
+        </div>
+    </div>
+
+    <div class="cat-container" id="interactive-cat" onclick="meowTalk()">
+        <div class="speech-bubble" id="cat-bubble">HI</div>
+        <img class="cat-gif" id="cat-img" src="93210-cat-wave.gif" onerror="this.src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWdtcmM3Ym1wYTBwZDFpMmszd3U0NmdicmptN3p5MTB3aG9zbmwwNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif'" alt="Waving Cat Animation">
+    </div>
+
+    <footer>
+        <p>This Xash3D Community website was proudly <strong>made by MrArab</strong>.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">&copy; 2026. Valve, Half-Life, Xash3D FWGS, and logos are properties of their respective owners.</p>
+    </footer>
+
+    <script>
+        let bubbleTimeout;
+        let pfpTimeout;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupVisitorCount();
+            fetchDiscordWidgetData();
+        });
+
+        function setupVisitorCount() {
+            const visitorField = document.getElementById('visitor-field');
+            let dynamicViews = localStorage.getItem('site_counter');
+            
+            if (!dynamicViews) {
+                dynamicViews = Math.floor(Math.random() * 400) + 1250;
+            } else {
+                dynamicViews = parseInt(dynamicViews) + 1;
+            }
+            
+            localStorage.setItem('site_counter', dynamicViews);
+            let formattedString = dynamicViews.toString().padStart(6, '0');
+            visitorField.innerText = formattedString;
+        }
+
+        function fetchDiscordWidgetData() {
+            const inviteCode = "yYtuhWJz"; 
+            fetch(`https://discord.com/api/v9/invites/${inviteCode}?with_counts=true`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data && data.approximate_member_count !== undefined) {
+                        const total = data.approximate_member_count;
+                        const online = data.approximate_presence_count;
+                        const offline = total - online;
+
+                        document.getElementById('discord-total').innerText = total;
+                        document.getElementById('discord-online').innerText = online;
+                        document.getElementById('discord-offline').innerText = offline >= 0 ? offline : 0;
+                    } else {
+                        fallbackDiscordCounters();
+                    }
+                })
+                .catch(error => {
+                    console.error("Discord API fetch issue: ", error);
+                    fallbackDiscordCounters();
+                });
+        }
+
+        function fallbackDiscordCounters() {
+            document.getElementById('discord-total').innerText = "142";
+            document.getElementById('discord-online').innerText = "38";
+            document.getElementById('discord-offline').innerText = "104";
+        }
+
+        function dismissWelcomeBar() {
+            const welcomeBar = document.getElementById('welcome-bar');
+            welcomeBar.classList.add('hidden-welcome');
+        }
+
+        function playMeowSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = 'triangle';
+                
+                const now = ctx.currentTime;
+                osc.frequency.setValueAtTime(650, now);
+                osc.frequency.exponentialRampToValueAtTime(850, now + 0.15);
+                osc.frequency.exponentialRampToValueAtTime(500, now + 0.4);
+                
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.linearRampToValueAtTime(0.15, now + 0.15);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start(now);
+                osc.stop(now + 0.4);
+            } catch (e) {
+                console.log("Audio layout blocked by interaction flags.");
+            }
+        }
+        
+        function playPfpInteraction() {
+            const pfpBubble = document.getElementById('pfp-text-bubble');
+            clearTimeout(pfpTimeout);
+            playMeowSound();
+            pfpBubble.classList.add('show');
+            pfpTimeout = setTimeout(() => {
+                pfpBubble.classList.remove('show');
+            }, 2500);
+        }
+
+        function meowTalk() {
+            const catContainer = document.getElementById('interactive-cat');
+            const bubble = document.getElementById('cat-bubble');
+            clearTimeout(bubbleTimeout);
+            catContainer.classList.add('paused');
+            bubble.classList.add('show');
+            bubbleTimeout = setTimeout(() => {
+                bubble.classList.remove('show');
+                catContainer.classList.remove('paused');
+            }, 2000);
+        }
+
+        function loadMoreMods() {
+            const hiddenCards = document.querySelectorAll('.card.hidden');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            hiddenCards.forEach(card => {
+                card.classList.remove('hidden');
+            });
+            loadMoreBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
